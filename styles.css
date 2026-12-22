@@ -2036,3 +2036,10 @@ h1, h2 {
   font-size: 13.5px;
   color: var(--ink-muted);
 }
+
+/* Preview-only note under the contact form (same pattern as the Lawlor preview .form-note) */
+.form-note {
+  margin-top: 12px;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}

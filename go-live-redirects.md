@@ -42,3 +42,16 @@ location = /hipaa-privacy-policy   { return 301 /privacy-policy/; }
 location = /good-faith-estimate/   { return 301 /special/; }
 location = /good-faith-estimate    { return 301 /special/; }
 ```
+
+## Go-live notes: contact form
+
+On this preview the `/contact-us/` form is inert, as on earlier Local Ember previews.
+It does not submit: the `action` is neutralized to `#`, JS blocks the submit, and a note
+under the button says "Esta vista previa no envía su solicitud. El formulario se activará cuando la nueva web esté publicada."
+
+Before go-live:
+
+1. Connect the `/contact-us/` form to `lead.php` (the static-site lead handler), so submissions go to GoHighLevel and from there to dcmg@precisionquiropractica.es.
+2. Remove the preview note and the submit block, and restore the form `action` to post to `lead.php`.
+3. Make sure `/thank-you-form/` only appears after a successful send (redirect only on a confirmed `lead.php` success, never on a plain GET).
+4. Send one clearly labeled internal test and confirm it arrives.
